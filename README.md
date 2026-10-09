@@ -28,9 +28,9 @@ Designed with a sleek, responsive, glassmorphism dark-mode UI, VidIntel feels li
 
 - **📺 Universal Input**: Supports both public video URLs and direct file uploads (MP4, MP3, WAV, M4A).
 - **🎙️ Lightning Fast Transcription**: Uses the **Groq Whisper API** for blazing-fast English transcription and the **Sarvam AI API** for native Hinglish support.
-- **⚡ Smart Summarization**: Leverages the **Mistral AI** LLM to generate concise executive summaries.
+- **⚡ Smart Summarization**: Leverages the **Google Gemini** LLM to generate concise executive summaries.
 - **🎯 Action Item Extraction**: Automatically pulls out "Next Steps", key decisions, and open questions from meeting contexts.
-- **💬 RAG Video Chat**: Embeds transcripts via the **Mistral Embeddings API** into a **ChromaDB** Vector Database, allowing you to seamlessly chat with the video. 
+- **💬 RAG Video Chat**: Embeds transcripts via the **Google Gemini Embeddings API** into a **ChromaDB** Vector Database, allowing you to seamlessly chat with the video. 
 - **💾 History & Cloud Sync**: Powered by **Appwrite**, all your previous video analyses and transcripts are saved securely and accessible anytime via the History Dashboard.
 - **🎨 Premium UI/UX**: Built with React 19 and Vite. Features a custom dark-mode design system, CSS glassmorphism, micro-animations, and smooth routing via React Router v6.
 
@@ -49,8 +49,8 @@ Designed with a sleek, responsive, glassmorphism dark-mode UI, VidIntel feels li
 - **Framework**: FastAPI (Python)
 - **Audio Processing**: `yt-dlp` & `imageio-ffmpeg` (Cross-platform)
 - **Transcription**: Groq API (Whisper), Sarvam AI API
-- **AI & LLM**: LangChain, Mistral AI (`mistral-small-latest`)
-- **Vector Search / RAG**: ChromaDB, Mistral Embeddings
+- **AI & LLM**: LangChain, Google Gemini (`gemini-3.8-flash`)
+- **Vector Search / RAG**: ChromaDB, Google Gemini Embeddings
 - **Database**: Appwrite (Cloud DB for history)
 - **Deployment**: Render
 
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 
 Create a `.env` file in the `backend/` directory with your API keys:
 ```env
-MISTRAL_API_KEY="your_mistral_api_key_here"
+GOOGLE_API_KEY="your_google_api_key_here"
 GROQ_API_KEY="your_groq_api_key_here"
 SARVAM_API_KEY="your_sarvam_api_key_here"
 

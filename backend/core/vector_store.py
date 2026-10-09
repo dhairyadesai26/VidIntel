@@ -1,17 +1,20 @@
 import os
 
+os.environ["ANONYMIZED_TELEMETRY"] = "False"
+os.environ["CHROMA_TELEMETRY"] = "false"
+
 from langchain_chroma import Chroma
-from langchain_mistralai import MistralAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
 CHROMA_DIR="vector_db"
-COLLECTION_NAME="meeting_transcripts_v2"
+COLLECTION_NAME="meeting_transcripts_v3"
 
 def get_embeddings():
-    return MistralAIEmbeddings(
-        model="mistral-embed",
-        mistral_api_key=os.getenv("MISTRAL_API_KEY")
+    return GoogleGenerativeAIEmbeddings(
+        model="models/gemini-embedding-001",
+        google_api_key=os.getenv("GOOGLE_API_KEY")
     )
 
 def build_vector_store(transcript:str)->Chroma:
@@ -39,11 +42,11 @@ def build_vector_store(transcript:str)->Chroma:
     return vector_store
 
 def load_vector_store()->Chroma:
-    emebddings=get_embeddings()
+    embeddings=get_embeddings()
     vector_store=Chroma(
         collection_name=COLLECTION_NAME,
         persist_directory=CHROMA_DIR,
-        embedding_function=emebddings
+        embedding_function=embeddings
     )
     return vector_store
 

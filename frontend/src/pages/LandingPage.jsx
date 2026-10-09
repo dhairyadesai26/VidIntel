@@ -73,10 +73,6 @@ export default function LandingPage() {
               See Features <ChevronRight size={18} />
             </Link>
           </div>
-          
-          <div className="animate-fade-in-d3" style={{ marginTop: '1.5rem', background: 'rgba(245, 158, 11, 0.1)', color: 'var(--accent-amber)', padding: '0.75rem 1.5rem', borderRadius: 'var(--radius-full)', fontSize: '0.875rem', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-            <strong>Notice:</strong> Processing is temporarily disabled due to API limits. View past analyses in the <Link to="/history" style={{ color: 'var(--accent-amber)', textDecoration: 'underline', fontWeight: 'bold' }}>History</Link>!
-          </div>
 
           {/* Stats row */}
           <div className="hero-stats">

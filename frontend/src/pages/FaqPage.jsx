@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'What AI models does VidIntel use?',
-    a: 'The transcription engine uses Groq Whisper API (for English) and Sarvam AI (for Hinglish). Summarization, extraction, and chat are powered by Mistral AI. The vector store uses LangChain with ChromaDB.',
+    a: 'The transcription engine uses Groq Whisper API (for English) and Sarvam AI (for Hinglish). Summarization, extraction, and chat are powered by Google Gemini. The vector store uses LangChain with ChromaDB.',
   },
   {
     q: 'Does it work for podcasts, lectures, or interviews — not just meetings?',

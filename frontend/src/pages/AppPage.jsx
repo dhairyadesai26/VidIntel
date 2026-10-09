@@ -379,9 +379,6 @@ export default function AppPage() {
             <div style={{ background: 'rgba(244, 63, 94, 0.1)', color: 'var(--accent-rose)', padding: '0.75rem', borderRadius: 'var(--radius-sm)', marginTop: '1rem', fontSize: '0.85rem', textAlign: 'center', border: '1px solid rgba(244, 63, 94, 0.2)' }}>
               <strong>Note:</strong> Direct YouTube URLs do not work due to server restrictions. For YouTube, please download the video/audio locally first, then use the <strong>Upload File</strong> button.
             </div>
-            <div style={{ background: 'rgba(245, 158, 11, 0.1)', color: 'var(--accent-amber)', padding: '0.75rem', borderRadius: 'var(--radius-sm)', marginTop: '0.5rem', fontSize: '0.85rem', textAlign: 'center', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-              <strong>Important:</strong> Currently, new processing is disabled due to API rate limitations. You can still see how the application works by viewing past analyses in the <Link to="/history" style={{ color: 'var(--accent-amber)', textDecoration: 'underline', fontWeight: 'bold' }}>History</Link> page.
-            </div>
           </div>
         )}
 

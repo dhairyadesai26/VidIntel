@@ -18,8 +18,7 @@ os.environ["CHROMA_TELEMETRY"] = "false"
 
 from utils.audio_processor import process_input
 from core.transcriber import transcribe_all
-from core.summarize import summarize, generate_title
-from core.extractor import extract_action_items, extract_key_decisions, extract_questions
+from core.summarize import analyze_all
 from core.rag_engine import build_rag_chain, ask_question
 from core.db import get_cached_analysis, save_analysis, get_all_analyses, get_analysis_by_id
 
@@ -77,16 +76,15 @@ async def process_video(
             await asyncio.sleep(0.1)
             transcript = await asyncio.to_thread(transcribe_all, chunks, language)
 
-            yield f"data: {json.dumps({'status': 'analyzing', 'message': 'Generating title and summary...'})}\n\n"
+            yield f"data: {json.dumps({'status': 'analyzing', 'message': 'Running comprehensive AI analysis (Title, Summary, Items, Decisions, Questions)...'})}\n\n"
             await asyncio.sleep(0.1)
-            title = await asyncio.to_thread(generate_title, transcript)
-            summary = await asyncio.to_thread(summarize, transcript)
-
-            yield f"data: {json.dumps({'status': 'extracting', 'message': 'Extracting action items, decisions, and questions...'})}\n\n"
-            await asyncio.sleep(0.1)
-            action_items = await asyncio.to_thread(extract_action_items, transcript)
-            decisions = await asyncio.to_thread(extract_key_decisions, transcript)
-            questions = await asyncio.to_thread(extract_questions, transcript)
+            
+            analysis = await asyncio.to_thread(analyze_all, transcript)
+            title = analysis.get("title", "Untitled Meeting")
+            summary = analysis.get("summary", "No summary generated.")
+            action_items = analysis.get("action_items", "No action items found.")
+            decisions = analysis.get("key_decisions", "No key decisions found.")
+            questions = analysis.get("open_questions", "No open questions found.")
 
             yield f"data: {json.dumps({'status': 'indexing', 'message': 'Building search index...'})}\n\n"
             await asyncio.sleep(0.1)

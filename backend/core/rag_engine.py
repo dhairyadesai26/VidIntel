@@ -1,5 +1,5 @@
 import os
-from langchain_mistralai import ChatMistralAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters  import RecursiveCharacterTextSplitter
@@ -7,9 +7,9 @@ from langchain_core.runnables import RunnablePassthrough,RunnableLambda
 from  core.vector_store import build_vector_store,load_vector_store,get_retriever
 
 def get_llm():
-    return ChatMistralAI(
-        model="mistral-small-latest",
-        mistral_api_key=os.getenv("MISTRAL_API_KEY"),
+    return ChatGoogleGenerativeAI(
+        model="gemini-3.8-flash",
+        google_api_key=os.getenv("GOOGLE_API_KEY"),
         temperature=0.3
     )
 
@@ -50,7 +50,7 @@ Context from meeting transcript:
 
 def load_rag_chain():
     vector_store=load_vector_store()
-    retriever=get_retriever()
+    retriever=get_retriever(vector_store)
     llm=get_llm()
     prompt=ChatPromptTemplate.from_messages([(
             "system",

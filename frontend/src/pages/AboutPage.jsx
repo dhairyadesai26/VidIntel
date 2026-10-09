@@ -8,7 +8,7 @@ const techStack = [
   { icon: '🎙️', name: 'Groq & Sarvam',   sub: 'Transcription APIs',    color: 'chip-indigo' },
   { icon: '🦜',  name: 'LangChain',     sub: 'RAG Orchestration',     color: 'chip-rose' },
   { icon: '🗄️', name: 'ChromaDB',      sub: 'Vector Store',          color: 'chip-amber' },
-  { icon: '🤖',  name: 'Mistral AI',    sub: 'Summarization & Chat',  color: 'chip-indigo' },
+  { icon: '🤖',  name: 'Google Gemini', sub: 'Summarization & Chat',  color: 'chip-indigo' },
   { icon: '📡',  name: 'SSE Streaming', sub: 'Real-time Progress',    color: 'chip-cyan' },
 ];
 

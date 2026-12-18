@@ -35,6 +35,10 @@ app.add_middleware(
 # Global in-memory storage for RAG chain
 session_store = {}
 
+@app.get("/api/health")
+async def health():
+    return {"status": "ok"}
+
 @app.post("/api/process")
 async def process_video(
     source_url: str = Form(None),
@@ -158,5 +162,5 @@ if __name__ == "__main__":
     import uvicorn
     port = int(os.environ.get("PORT", 10000))
     print(f"Starting server on port {port}...")
-    uvicorn.run("api:app", host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port)
 

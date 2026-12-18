@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link, ArrowRight, Loader2, Video, FileText, CheckCircle, HelpCircle, Upload, MessageSquare, User, Sparkles, AlignLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { processVideo } from '../processVideo';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -294,12 +295,14 @@ export default function AppPage() {
   const [currentStep, setCurrentStep] = useState('');
   const [resultData, setResultData] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const pendingUpload = useRef(null);
 
   useEffect(() => {
     const id = searchParams.get('id');
     if (id) {
       loadHistoryItem(id);
     }
+    return () => pendingUpload.current?.abort();
   }, [searchParams]);
 
   const loadHistoryItem = async (id) => {
@@ -330,15 +333,19 @@ export default function AppPage() {
       if (type === 'file') formData.append('file', payload);
       formData.append('language', 'english');
 
-      const response = await fetch(`${API_BASE_URL}/api/process`, { method: 'POST', body: formData });
-      const reader = response.body.getReader();
+      pendingUpload.current = new AbortController();
+      const stream = await processVideo(API_BASE_URL, formData, setProgressMsg, pendingUpload.current.signal);
+      const reader = stream.getReader();
       const decoder = new TextDecoder('utf-8');
+      let buffer = '';
 
       while (true) {
         const { value, done } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        for (const line of chunk.split('\n\n')) {
+        if (done) throw new Error('The connection closed before processing finished. Check your history before retrying.');
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split(/\r?\n\r?\n/);
+        buffer = events.pop();
+        for (const line of events) {
           if (line.startsWith('data: ')) {
             try {
               const data = JSON.parse(line.substring(6));
@@ -351,6 +358,7 @@ export default function AppPage() {
         }
       }
     } catch (err) {
+      if (err.name === 'AbortError') return;
       setAppState('error');
       setErrorMsg(err.message || 'An unknown error occurred.');
     }
